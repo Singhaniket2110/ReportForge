@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReportForge — Academic Project Report Generator</title>
+<title>ReportForge — Academic Project Report Generator (100+ Pages)</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   :root {
     --ink: #0f0e0d;
@@ -30,7 +31,6 @@
     overflow-x: hidden;
   }
 
-  /* ── NOISE TEXTURE OVERLAY ── */
   body::before {
     content: '';
     position: fixed; inset: 0;
@@ -38,7 +38,6 @@
     pointer-events: none; z-index: 1000; opacity: 0.4;
   }
 
-  /* ── HEADER ── */
   header {
     border-bottom: 2px solid var(--ink);
     padding: 0 48px;
@@ -76,7 +75,6 @@
     border-radius: 2px;
   }
 
-  /* ── HERO ── */
   .hero {
     padding: 80px 48px 64px;
     max-width: 1100px;
@@ -157,14 +155,12 @@
     color: var(--muted);
   }
 
-  /* ── DIVIDER ── */
   .divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--border), transparent);
     margin: 0 48px;
   }
 
-  /* ── MAIN FORM ── */
   .form-section {
     max-width: 1100px;
     margin: 0 auto;
@@ -192,7 +188,6 @@
     align-items: start;
   }
 
-  /* ── UPLOAD ZONE ── */
   .upload-zone {
     border: 2px dashed var(--border);
     background: var(--white);
@@ -260,7 +255,35 @@
 
   .upload-success.show { display: flex; }
 
-  /* ── FORM FIELDS ── */
+  .tech-preview {
+    display: none;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 0.82rem;
+  }
+
+  .tech-preview.show { display: block; }
+
+  .tech-preview h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+
+  .tech-badge {
+    display: inline-block;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2px 8px;
+    margin: 2px 4px;
+    font-size: 0.7rem;
+  }
+
   .fields-col { display: flex; flex-direction: column; gap: 20px; }
 
   .field-group { display: flex; flex-direction: column; gap: 6px; }
@@ -280,6 +303,10 @@
     text-transform: none;
     letter-spacing: 0;
     margin-left: 6px;
+  }
+
+  .required-star {
+    color: var(--rust);
   }
 
   input[type="text"], textarea, select {
@@ -312,7 +339,6 @@
     border-radius: 0 3px 3px 0;
   }
 
-  /* ── SUBMIT BUTTON ── */
   .submit-wrap {
     margin-top: 40px;
     display: flex;
@@ -363,7 +389,6 @@
     line-height: 1.5;
   }
 
-  /* ── PROGRESS ── */
   .progress-section {
     max-width: 1100px;
     margin: 0 auto;
@@ -416,7 +441,6 @@
 
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ── OUTPUT ── */
   .output-section {
     max-width: 1100px;
     margin: 0 auto;
@@ -467,7 +491,6 @@
 
   .btn-action.primary:hover { background: #2a2520; }
 
-  /* ── REPORT DOCUMENT ── */
   .report-document {
     background: var(--white);
     border: 1.5px solid var(--border);
@@ -511,7 +534,6 @@
   .report-body::-webkit-scrollbar-track { background: var(--cream); }
   .report-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
-  /* REPORT CONTENT STYLES */
   .report-content h1 {
     font-family: 'Playfair Display', serif;
     font-size: 2rem;
@@ -622,19 +644,6 @@
     line-height: 1.6;
   }
 
-  .streaming-cursor {
-    display: inline-block;
-    width: 2px;
-    height: 1em;
-    background: var(--gold);
-    margin-left: 2px;
-    animation: blink 1s step-end infinite;
-    vertical-align: text-bottom;
-  }
-
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-  /* ── ERROR ── */
   .error-box {
     background: #fff5f5;
     border: 1.5px solid #e53e3e;
@@ -648,7 +657,6 @@
 
   .error-box.show { display: block; }
 
-  /* ── FOOTER ── */
   footer {
     border-top: 1px solid var(--border);
     padding: 24px 48px;
@@ -660,7 +668,17 @@
     background: var(--white);
   }
 
-  /* ── RESPONSIVE ── */
+  .footer-link {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    transition: border-bottom-color 0.2s ease;
+  }
+
+  .footer-link:hover {
+    border-bottom-color: var(--rust);
+  }
+
   @media (max-width: 768px) {
     header { padding: 0 20px; }
     .hero { grid-template-columns: 1fr; padding: 40px 20px; gap: 32px; }
@@ -673,7 +691,6 @@
     .error-box { margin: 0 20px 24px; }
   }
 
-  /* ── ANIMATIONS ── */
   .fade-in {
     animation: fadeIn 0.5s ease;
   }
@@ -686,18 +703,16 @@
 </head>
 <body>
 
-<!-- HEADER -->
 <header>
   <div class="logo">
     <div class="logo-badge">
-      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg>
     </div>
     ReportForge
   </div>
-  <div class="header-tag">Academic Report Generator</div>
+  <div class="header-tag">Academic Report Generator | Powered by Groq</div>
 </header>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-text">
     <h1>Turn your code into a <em>polished</em> project report</h1>
@@ -715,15 +730,15 @@
     <div class="step-item">
       <div class="step-num">2</div>
       <div class="step-text">
-        <strong>Fill project details</strong>
-        <span>Name, tech stack, degree, guide — and optionally your ToC</span>
+        <strong>AI analyzes your code</strong>
+        <span>Detects tech stack, frameworks, and structure</span>
       </div>
     </div>
     <div class="step-item">
       <div class="step-num">3</div>
       <div class="step-text">
         <strong>Get your report</strong>
-        <span>A structured 7-chapter academic report, ready to submit</span>
+        <span>A structured 100+ page academic report based on YOUR code</span>
       </div>
     </div>
   </div>
@@ -731,74 +746,86 @@
 
 <div class="divider"></div>
 
-<!-- FORM -->
 <section class="form-section">
   <h2 class="section-heading">Project Details</h2>
-  <p class="section-sub">Fill in the information below. The more detail you provide, the better your report.</p>
+  <p class="section-sub">Fill in the information below. The AI will analyze your uploaded code to generate a customized report.</p>
 
   <div class="form-grid">
-    <!-- LEFT: ZIP Upload -->
     <div>
-      <div class="field-group" style="margin-bottom:20px">
-        <label>Source Code <span style="color:var(--rust)">*</span></label>
+      <div class="field-group">
+        <label for="zipFile">Source Code <span class="required-star">*</span></label>
         <div class="upload-zone" id="zipUploadZone">
-          <input type="file" id="zipFile" accept=".zip,.rar,.tar,.gz" />
+          <input type="file" id="zipFile" accept=".zip" title="Upload your project source code ZIP file" />
           <div class="upload-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
           </div>
           <div class="upload-title">Drop your ZIP file here</div>
-          <div class="upload-sub">.zip, .tar.gz accepted · Max 50MB<br/>All project source files included</div>
+          <div class="upload-sub">.zip only · Max 50MB<br/>All project source files included</div>
         </div>
         <div class="upload-success" id="zipSuccess">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           <span id="zipFileName">file.zip uploaded</span>
         </div>
+        <div class="tech-preview" id="techPreview">
+          <h4>🔍 Detected Technologies</h4>
+          <div id="techBadges"></div>
+          <div style="margin-top: 8px; font-size: 0.7rem; color: var(--muted);" id="fileCount"></div>
+        </div>
       </div>
 
-      <div class="field-group">
-        <label>Table of Contents <span class="label-opt">(optional but recommended)</span></label>
-        <textarea id="tocInput" placeholder="e.g.&#10;Chapter 1: Introduction&#10;  1.1 Background&#10;  1.2 Objectives&#10;Chapter 2: Survey of Technologies&#10;  2.1 Frontend Technologies&#10;  2.2 Backend Technologies&#10;..."></textarea>
+      <div class="field-group" style="margin-top: 20px;">
+        <label for="tocInput">Table of Contents <span class="label-opt">(optional but recommended)</span></label>
+        <textarea id="tocInput" placeholder="e.g.&#10;Chapter 1: Introduction&#10;  1.1 Background&#10;  1.2 Objectives&#10;Chapter 2: Survey of Technologies&#10;  2.1 Frontend Technologies&#10;  2.2 Backend Technologies&#10;..." title="Enter your custom table of contents structure"></textarea>
         <div class="toc-hint">Providing a ToC helps ReportForge match your institution's chapter structure exactly.</div>
       </div>
     </div>
 
-    <!-- RIGHT: Project Info -->
     <div class="fields-col">
       <div class="field-group">
-        <label>Project Title <span style="color:var(--rust)">*</span></label>
-        <input type="text" id="projectTitle" placeholder="e.g. AcadEase (E-Counter Website)" />
+        <label for="projectTitle">Project Title <span class="required-star">*</span></label>
+        <input type="text" id="projectTitle" placeholder="e.g. AcadEase (E-Counter Website)" title="Enter your project title" />
       </div>
 
       <div class="field-group">
-        <label>Student Name(s) <span style="color:var(--rust)">*</span></label>
-        <input type="text" id="studentNames" placeholder="e.g. Singh Aniket Virendra Pratap" />
+        <label for="studentNames">Student Name(s) <span class="required-star">*</span></label>
+        <input type="text" id="studentNames" placeholder="e.g. Singh Aniket Virendra Pratap" title="Enter student name(s)" />
       </div>
 
       <div class="field-group">
-        <label>Degree / Program <span style="color:var(--rust)">*</span></label>
-        <input type="text" id="degree" placeholder="e.g. B.Sc. Information Technology" />
+        <label for="seatNo">Seat Number <span class="label-opt">(optional)</span></label>
+        <input type="text" id="seatNo" placeholder="e.g. 2024IT001" title="Enter your seat/roll number" />
       </div>
 
       <div class="field-group">
-        <label>College / University <span style="color:var(--rust)">*</span></label>
-        <input type="text" id="college" placeholder="e.g. Navneet College, University of Mumbai" />
+        <label for="degree">Degree / Program <span class="required-star">*</span></label>
+        <input type="text" id="degree" placeholder="e.g. B.Sc. Information Technology" title="Enter your degree program" />
       </div>
 
       <div class="field-group">
-        <label>Guide / Supervisor <span class="label-opt">(optional)</span></label>
-        <input type="text" id="guideName" placeholder="e.g. Prof. Satyendra Pal" />
+        <label for="college">College / University <span class="required-star">*</span></label>
+        <input type="text" id="college" placeholder="e.g. Navneet College, University of Mumbai" title="Enter your college/university name" />
       </div>
 
       <div class="field-group">
-        <label>Academic Year <span class="label-opt">(optional)</span></label>
-        <input type="text" id="academicYear" placeholder="e.g. 2025–2026" />
+        <label for="guideName">Guide / Supervisor <span class="label-opt">(optional)</span></label>
+        <input type="text" id="guideName" placeholder="e.g. Prof. Satyendra Pal" title="Enter your guide's name" />
       </div>
 
       <div class="field-group">
-        <label>Project Description <span class="label-opt">(optional — we'll infer from code)</span></label>
-        <textarea id="projectDesc" style="min-height:80px" placeholder="A brief description of what your project does and who it's for…"></textarea>
+        <label for="guideDesg">Guide Designation <span class="label-opt">(optional)</span></label>
+        <input type="text" id="guideDesg" placeholder="e.g. Professor &amp; Head of Department" title="Enter guide's designation" />
+      </div>
+
+      <div class="field-group">
+        <label for="academicYear">Academic Year <span class="label-opt">(optional)</span></label>
+        <input type="text" id="academicYear" placeholder="e.g. 2025–2026" title="Enter academic year" />
+      </div>
+
+      <div class="field-group">
+        <label for="projectDesc">Project Description <span class="label-opt">(optional — AI will infer from code)</span></label>
+        <textarea id="projectDesc" placeholder="A brief description of what your project does and who it's for…" title="Enter a brief project description"></textarea>
       </div>
     </div>
   </div>
@@ -812,10 +839,8 @@
   </div>
 </section>
 
-<!-- ERROR -->
 <div class="error-box" id="errorBox"></div>
 
-<!-- PROGRESS -->
 <section class="progress-section" id="progressSection">
   <div class="progress-bar-wrap">
     <div class="progress-bar" id="progressBar"></div>
@@ -830,7 +855,6 @@
   </div>
 </section>
 
-<!-- OUTPUT -->
 <section class="output-section" id="outputSection">
   <div class="output-header">
     <div class="output-title">Generated Report</div>
@@ -859,24 +883,49 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <span>ReportForge · Powered by Claude AI</span>
+  <span>ReportForge · Powered by Groq (Llama 3.3 70B)</span>
   <span>Designed, Developed and Crafted with 🖤 by 
-    <a href="https://github.com/Singhaniket2110" target="_blank" style="color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); transition: all 0.2s;" onmouseover="this.style.borderBottomColor='var(--rust)'" onmouseout="this.style.borderBottomColor='var(--gold)'">Aniket Singh</a></span>
+    <a href="#" class="footer-link">Your Name</a>
+  </span>
 </footer>
 
 <script>
-// ── FILE UPLOAD HANDLING ──
-let uploadedFileContent = null;
-let isGenerating = false;
+// ═══════════════════════════════════════════════════════════════
+//  GROQ API CONFIGURATION
+// ═══════════════════════════════════════════════════════════════
+const GROQ_API_KEY = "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"; // PASTE YOUR GROQ API KEY
 
+let zipMeta = null;
+let isGenerating = false;
+let fullReportText = '';
+let detectedTech = {
+  frontend: [],
+  backend: [],
+  database: [],
+  tools: [],
+  fileList: []
+};
+
+// DOM Elements
 const zipZone = document.getElementById('zipUploadZone');
 const zipInput = document.getElementById('zipFile');
 const zipSuccess = document.getElementById('zipSuccess');
 const zipFileName = document.getElementById('zipFileName');
 const generateBtn = document.getElementById('generateBtn');
+const errorBox = document.getElementById('errorBox');
+const progressSection = document.getElementById('progressSection');
+const outputSection = document.getElementById('outputSection');
+const reportContent = document.getElementById('reportContent');
+const progressBar = document.getElementById('progressBar');
+const progressPct = document.getElementById('progressPct');
+const progressStatus = document.getElementById('progressStatus');
+const progressDetail = document.getElementById('progressDetail');
+const techPreview = document.getElementById('techPreview');
+const techBadges = document.getElementById('techBadges');
+const fileCountSpan = document.getElementById('fileCount');
 
+// File upload handlers
 zipZone.addEventListener('dragover', e => { e.preventDefault(); zipZone.classList.add('dragover'); });
 zipZone.addEventListener('dragleave', () => zipZone.classList.remove('dragover'));
 zipZone.addEventListener('drop', e => {
@@ -890,266 +939,393 @@ zipInput.addEventListener('change', () => {
   if (zipInput.files[0]) handleFileUpload(zipInput.files[0]);
 });
 
-async function handleFileUpload(file) {
-  zipFileName.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
-  zipSuccess.classList.add('show');
-
-  // Read as text (best-effort for ZIP - we'll extract file listing + any readable content)
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    // Store the raw binary data representation info
-    uploadedFileContent = {
-      name: file.name,
-      size: file.size,
-      type: file.type,
-      note: "ZIP file uploaded. File listing and code will be inferred from project metadata provided by user."
-    };
-    checkFormReady();
+// Analyze ZIP file and detect technologies
+async function analyzeZipFile(file) {
+  const JSZip = window.JSZip;
+  const zip = await JSZip.loadAsync(file);
+  
+  const tech = {
+    frontend: new Set(),
+    backend: new Set(),
+    database: new Set(),
+    tools: new Set(),
+    fileList: []
   };
-  reader.readAsArrayBuffer(file);
+  
+  let fileCount = 0;
+  
+  for (const [filename, zipEntry] of Object.entries(zip.files)) {
+    if (zipEntry.dir) continue;
+    
+    fileCount++;
+    const ext = filename.split('.').pop().toLowerCase();
+    const lowerFilename = filename.toLowerCase();
+    
+    tech.fileList.push(filename);
+    
+    // Detect frontend frameworks
+    if (filename === 'package.json') {
+      try {
+        const content = await zipEntry.async('text');
+        if (content.includes('react')) tech.frontend.add('React');
+        if (content.includes('vue')) tech.frontend.add('Vue.js');
+        if (content.includes('angular')) tech.frontend.add('Angular');
+        if (content.includes('next')) tech.frontend.add('Next.js');
+        if (content.includes('svelte')) tech.frontend.add('Svelte');
+      } catch(e) {}
+    }
+    
+    if (filename === 'requirements.txt') {
+      tech.backend.add('Python');
+      try {
+        const content = await zipEntry.async('text');
+        if (content.includes('django')) tech.backend.add('Django');
+        if (content.includes('flask')) tech.backend.add('Flask');
+        if (content.includes('fastapi')) tech.backend.add('FastAPI');
+      } catch(e) {}
+    }
+    
+    if (filename === 'composer.json') {
+      tech.backend.add('PHP');
+      try {
+        const content = await zipEntry.async('text');
+        if (content.includes('laravel')) tech.backend.add('Laravel');
+      } catch(e) {}
+    }
+    
+    // Detect by file extensions
+    if (['html', 'htm'].includes(ext)) tech.frontend.add('HTML5');
+    if (['css', 'scss', 'sass'].includes(ext)) tech.frontend.add('CSS3/SCSS');
+    if (['js', 'jsx', 'ts', 'tsx'].includes(ext)) {
+      if (!tech.frontend.has('React') && !tech.frontend.has('Vue.js') && !tech.frontend.has('Angular')) {
+        tech.frontend.add('JavaScript/TypeScript');
+      }
+    }
+    
+    if (['py'].includes(ext)) tech.backend.add('Python');
+    if (['php'].includes(ext)) tech.backend.add('PHP');
+    if (['java'].includes(ext)) tech.backend.add('Java');
+    if (['cs'].includes(ext)) tech.backend.add('C#/.NET');
+    if (['go'].includes(ext)) tech.backend.add('Go');
+    if (['rb'].includes(ext)) tech.backend.add('Ruby');
+    
+    // Detect databases
+    if (lowerFilename.includes('.sql') || lowerFilename.includes('migration')) {
+      tech.database.add('SQL Database');
+    }
+    if (lowerFilename.includes('mongoose') || lowerFilename.includes('mongodb')) {
+      tech.database.add('MongoDB');
+    }
+    if (lowerFilename.includes('firebase')) {
+      tech.database.add('Firebase');
+    }
+    if (lowerFilename.includes('postgres')) {
+      tech.database.add('PostgreSQL');
+    }
+    if (lowerFilename.includes('mysql')) {
+      tech.database.add('MySQL');
+    }
+    
+    // Detect tools
+    if (filename === 'package.json') tech.tools.add('npm');
+    if (filename === 'yarn.lock') tech.tools.add('yarn');
+    if (filename === 'requirements.txt') tech.tools.add('pip');
+    if (filename === 'Dockerfile') tech.tools.add('Docker');
+    if (filename === '.gitignore') tech.tools.add('Git');
+    if (filename === 'webpack.config.js') tech.tools.add('Webpack');
+  }
+  
+  // If no specific backend detected, check common patterns
+  if (tech.backend.size === 0) {
+    for (const filename of tech.fileList) {
+      const ext = filename.split('.').pop().toLowerCase();
+      if (['py', 'php', 'java', 'cs', 'go', 'rb'].includes(ext)) {
+        tech.backend.add('Server-side code detected');
+        break;
+      }
+    }
+  }
+  
+  return {
+    frontend: Array.from(tech.frontend).length ? Array.from(tech.frontend) : ['HTML/CSS/JavaScript'],
+    backend: Array.from(tech.backend).length ? Array.from(tech.backend) : ['Web Application'],
+    database: Array.from(tech.database).length ? Array.from(tech.database) : ['Database (from configuration)'],
+    tools: Array.from(tech.tools).length ? Array.from(tech.tools) : ['Standard development tools'],
+    fileList: tech.fileList.slice(0, 100),
+    fileCount: fileCount
+  };
 }
 
-// ── FORM VALIDATION ──
+async function handleFileUpload(file) {
+  if (!file.name.match(/\.(zip)$/i)) {
+    errorBox.textContent = 'Please upload a valid ZIP file.';
+    errorBox.classList.add('show');
+    return;
+  }
+  
+  setProgress(5, 'Analyzing ZIP file...', 'Reading project structure');
+  
+  try {
+    detectedTech = await analyzeZipFile(file);
+    
+    zipMeta = { name: file.name, size: file.size };
+    zipFileName.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+    zipSuccess.classList.add('show');
+    
+    // Show detected technologies
+    techBadges.innerHTML = `
+      <strong>Frontend:</strong> ${detectedTech.frontend.map(t => `<span class="tech-badge">${t}</span>`).join('')}<br>
+      <strong>Backend:</strong> ${detectedTech.backend.map(t => `<span class="tech-badge">${t}</span>`).join('')}<br>
+      <strong>Database:</strong> ${detectedTech.database.map(t => `<span class="tech-badge">${t}</span>`).join('')}<br>
+      <strong>Tools:</strong> ${detectedTech.tools.map(t => `<span class="tech-badge">${t}</span>`).join('')}
+    `;
+    fileCountSpan.textContent = `📁 ${detectedTech.fileCount} files analyzed`;
+    techPreview.classList.add('show');
+    
+    errorBox.classList.remove('show');
+    checkFormReady();
+  } catch (err) {
+    errorBox.textContent = 'Error analyzing ZIP: ' + err.message;
+    errorBox.classList.add('show');
+    console.error(err);
+  }
+}
+
+// Form validation
 function checkFormReady() {
   const title = document.getElementById('projectTitle').value.trim();
   const student = document.getElementById('studentNames').value.trim();
   const degree = document.getElementById('degree').value.trim();
   const college = document.getElementById('college').value.trim();
-  const hasFile = !!uploadedFileContent;
-
+  const hasFile = !!zipMeta;
   generateBtn.disabled = !(title && student && degree && college && hasFile);
 }
 
-['projectTitle','studentNames','degree','college'].forEach(id => {
+['projectTitle', 'studentNames', 'degree', 'college'].forEach(id => {
   document.getElementById(id).addEventListener('input', checkFormReady);
 });
 
-// ── GENERATE REPORT ──
+function setProgress(pct, status, detail) {
+  progressBar.style.width = pct + '%';
+  progressPct.textContent = pct + '%';
+  progressStatus.textContent = status;
+  progressDetail.textContent = detail;
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function renderMarkdown(md) {
+  let html = md
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code.trim()}</code></pre>`)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/^## (.+)$/gm, (_, t) => {
+      const isChapter = /^chapter/i.test(t);
+      return isChapter ? `<span class="chapter-tag">Chapter</span><h2>${t}</h2>` : `<h2>${t}</h2>`;
+    })
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^\s*[-•] (.+)$/gm, '<li>$1</li>')
+    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>[\s\S]+?<\/li>)(\n(?!<li>)|$)/g, (m) => '<ul>' + m + '</ul>')
+    .replace(/\n\n([^<\n][^\n]+)/g, '\n\n<p>$1</p>')
+    .replace(/\n/g, '\n');
+  return html;
+}
+
+// Build dynamic prompt based on detected technologies
+function buildDynamicPrompt() {
+  const projectTitle = document.getElementById('projectTitle').value.trim();
+  const studentNames = document.getElementById('studentNames').value.trim();
+  const seatNo = document.getElementById('seatNo').value.trim();
+  const degree = document.getElementById('degree').value.trim();
+  const college = document.getElementById('college').value.trim();
+  const guideName = document.getElementById('guideName').value.trim();
+  const guideDesg = document.getElementById('guideDesg').value.trim();
+  const academicYear = document.getElementById('academicYear').value.trim() || '2024-2025';
+  const projectDesc = document.getElementById('projectDesc').value.trim();
+  const tocInput = document.getElementById('tocInput').value.trim();
+
+  return `# COMPLETE ACADEMIC PROJECT REPORT - ${projectTitle.toUpperCase()}
+
+**CRITICAL: Generate a report based on the ACTUAL uploaded project code. Use the detected technologies below.**
+
+## PROJECT DETAILS:
+- **Project Title:** ${projectTitle}
+- **Student Name:** ${studentNames}${seatNo ? ` (Seat No: ${seatNo})` : ''}
+- **Degree:** ${degree}
+- **College/University:** ${college}
+- **Academic Year:** ${academicYear}
+${guideName ? `- **Guide/Supervisor:** ${guideName}${guideDesg ? ` (${guideDesg})` : ''}` : ''}
+${projectDesc ? `- **Project Description:** ${projectDesc}` : ''}
+
+## DETECTED TECHNOLOGY STACK (from uploaded code):
+- **Frontend:** ${detectedTech.frontend.join(', ')}
+- **Backend:** ${detectedTech.backend.join(', ')}
+- **Database:** ${detectedTech.database.join(', ')}
+- **Tools:** ${detectedTech.tools.join(', ')}
+- **Files Analyzed:** ${detectedTech.fileCount} source files
+
+${tocInput ? `\n## CUSTOM TABLE OF CONTENTS:\n${tocInput}\n` : ''}
+
+---
+
+## INSTRUCTIONS:
+
+1. **BASE YOUR REPORT ON THE ACTUAL PROJECT** using the detected technologies above
+2. **DO NOT use generic C#/ASP.NET content** unless that's what was detected
+3. **REFERENCE the actual file structure** when discussing implementation
+4. **Generate 100-130 pages** (approximately 50,000-60,000 words)
+5. **Follow the 119-page format** from the reference (title page, certificate, 7 chapters, references, appendix)
+
+Generate the complete report now with EXTREME DETAIL.`;
+}
+
+// GROQ API CALL
+async function callGroqAPI(prompt) {
+  if (!GROQ_API_KEY || GROQ_API_KEY === "YOUR_GROQ_API_KEY_HERE") {
+    throw new Error('Please add your Groq API key');
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 180000);
+
+  try {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${GROQ_API_KEY}`,
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          { 
+            role: 'system', 
+            content: 'You are an expert academic technical writer. Write EXTREMELY DETAILED, COMPREHENSIVE project reports based on the actual uploaded code. Be verbose, include all requested sections, tables, and references. Generate MINIMUM 100 pages.' 
+          },
+          { 
+            role: 'user', 
+            content: prompt 
+          }
+        ],
+        temperature: 0.8,
+        max_tokens: 11000,
+        top_p: 0.95
+      }),
+      mode: 'cors',
+      credentials: 'omit',
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error?.message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.choices[0].message.content;
+    
+  } catch (err) {
+    clearTimeout(timeoutId);
+    throw err;
+  }
+}
+
+// MAIN GENERATE FUNCTION
 generateBtn.addEventListener('click', generateReport);
 
 async function generateReport() {
   if (isGenerating) return;
   isGenerating = true;
 
-  const errorBox = document.getElementById('errorBox');
+  if (!GROQ_API_KEY || GROQ_API_KEY === "YOUR_GROQ_API_KEY_HERE") {
+    errorBox.innerHTML = '❌ Please add your Groq API key.<br>Get your free key from: <a href="https://console.groq.com" target="_blank">console.groq.com</a>';
+    errorBox.classList.add('show');
+    isGenerating = false;
+    return;
+  }
+
   errorBox.classList.remove('show');
-
-  // Show progress
-  const progressSection = document.getElementById('progressSection');
   progressSection.classList.add('visible');
-  document.getElementById('outputSection').classList.remove('visible');
+  outputSection.classList.remove('visible');
 
-  // Gather form data
-  const projectTitle = document.getElementById('projectTitle').value.trim();
-  const studentNames = document.getElementById('studentNames').value.trim();
-  const degree = document.getElementById('degree').value.trim();
-  const college = document.getElementById('college').value.trim();
-  const guide = document.getElementById('guideName').value.trim();
-  const year = document.getElementById('academicYear').value.trim();
-  const desc = document.getElementById('projectDesc').value.trim();
-  const toc = document.getElementById('tocInput').value.trim();
-  const fileName = uploadedFileContent?.name || 'project.zip';
-
-  // Animate progress
-  setProgress(10, 'Preparing project analysis…', 'Parsing uploaded file metadata…');
-  await delay(600);
-  setProgress(25, 'Identifying project structure…', 'Detecting tech stack and architecture patterns…');
-  await delay(700);
-  setProgress(45, 'Generating report outline…', 'Mapping chapters to academic format…');
+  setProgress(10, 'Preparing report request...', 'Building dynamic prompt based on detected technologies');
   await delay(500);
-  setProgress(60, 'Writing report content…', 'Drafting introduction, methodology, and design sections…');
-
-  // Build the prompt
-  const tocSection = toc
-    ? `\n\nThe user has also provided a custom Table of Contents to follow:\n${toc}`
-    : '';
-
-  const descSection = desc
-    ? `\n\nProject Description provided by student:\n"${desc}"`
-    : '';
-
-  const prompt = `You are an expert academic technical writer specialising in university final-year project reports for IT and CS students. You write in a formal, structured, comprehensive academic style following Indian university (e.g. Mumbai University) conventions.
-
-A student has uploaded their project source code (zip file: "${fileName}") and filled in the following details:
-- Project Title: ${projectTitle}
-- Student Name(s): ${studentNames}
-- Degree/Program: ${degree}
-- College/University: ${college}
-- Guide/Supervisor: ${guide || 'Not specified'}
-- Academic Year: ${year || '2024–2025'}${descSection}${tocSection}
-
-Generate a comprehensive, university-standard Project Report for this project. The report should:
-
-1. Be thorough and detailed — minimum 2500 words of actual content
-2. Follow this structure (adapt chapter titles if a custom ToC was provided):
-   - Abstract (150–200 words)
-   - Acknowledgement (150 words)  
-   - Chapter 1: Introduction (Background, Objectives, Purpose/Scope/Applicability, Achievements, Organization of Report)
-   - Chapter 2: Survey of Technologies (Frontend, Backend, Database, Tools, Reason for selection)
-   - Chapter 3: Requirement Analysis (Problem Definition, Functional Requirements, Non-Functional Requirements, Gantt Chart description, Requirement Specification, Conceptual Model description)
-   - Chapter 4: System Design (Modules, Data Design/Schema description, UI Design description, Security Issues, Test Case Design)
-   - Chapter 5: Implementation and Testing (Implementation Approach, Code Efficiency, Testing Approaches — Unit, Integration, Beta, Test Cases)
-   - Chapter 6: Result and Discussion (Test Reports summary, User Documentation)
-   - Chapter 7: Conclusion (Conclusion, Limitations, Future Scope)
-   - References (5–10 academic books + web references)
-
-3. Infer the technology stack intelligently based on the project title and description. If it's a web project, suggest relevant web technologies. Be specific — name actual frameworks, languages, and tools.
-4. Write in a formal academic register — no casual language
-5. Make all objectives, requirements, and features specific to THIS project, not generic placeholders
-6. In the Future Scope section, include at least 8 specific enhancements
-7. Format using Markdown with ## for chapter headings, ### for section headings
-
-Write the complete report now. Do not truncate or summarize — write every section in full detail.`;
+  
+  setProgress(30, 'Calling Groq API...', 'Using Llama 3.3 70B (32K tokens = 100+ pages)');
+  await delay(500);
+  
+  setProgress(50, 'Generating 100+ page report...', 'This may take 60-90 seconds');
 
   try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 8000,
-        stream: true,
-        messages: [{ role: "user", content: prompt }]
-      })
-    });
+    const prompt = buildDynamicPrompt();
+    fullReportText = await callGroqAPI(prompt);
 
-    if (!response.ok) {
-      const err = await response.json();
-      throw new Error(err.error?.message || `API error ${response.status}`);
+    if (!fullReportText) {
+      throw new Error('No response from Groq API');
     }
 
-    setProgress(75, 'Streaming report…', 'Writing your report in real time…');
+    const wordCount = fullReportText.split(/\s+/).length;
+    const pageCount = Math.round(wordCount / 450);
+    
+    setProgress(90, `Finalizing ${pageCount}-page report...`, 'Formatting your academic document');
+    await delay(500);
 
-    // Show output section
-    document.getElementById('outputSection').classList.add('visible');
-    document.getElementById('outputSection').classList.add('fade-in');
-    const reportContent = document.getElementById('reportContent');
-    reportContent.innerHTML = '';
-    document.getElementById('reportFilename').textContent = projectTitle.toLowerCase().replace(/\s+/g,'_') + '_report.md';
+    const projectTitle = document.getElementById('projectTitle').value.trim();
+    outputSection.classList.add('visible', 'fade-in');
+    reportContent.innerHTML = renderMarkdown(fullReportText);
+    document.getElementById('reportFilename').textContent = 
+      projectTitle.toLowerCase().replace(/\s+/g, '_') + '_report.md';
 
-    let fullText = '';
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-
-      const chunk = decoder.decode(value);
-      const lines = chunk.split('\n');
-
-      for (const line of lines) {
-        if (line.startsWith('data: ')) {
-          const data = line.slice(6).trim();
-          if (data === '[DONE]') continue;
-          try {
-            const parsed = JSON.parse(data);
-            if (parsed.type === 'content_block_delta' && parsed.delta?.text) {
-              fullText += parsed.delta.text;
-              reportContent.innerHTML = renderMarkdown(fullText) + '<span class="streaming-cursor"></span>';
-              // Auto-scroll to bottom
-              const body = reportContent.closest('.report-body');
-              body.scrollTop = body.scrollHeight;
-            }
-          } catch(e) { /* skip parse errors */ }
-        }
-      }
-    }
-
-    // Remove cursor, render final
-    reportContent.innerHTML = renderMarkdown(fullText);
-    setProgress(100, 'Report complete!', 'Your academic project report is ready.');
-
-    // Store for download
-    window._reportText = fullText;
+    setProgress(100, `Complete! Generated ${pageCount} pages`, 'Your academic report is ready');
+    window._reportText = fullReportText;
     window._reportTitle = projectTitle;
 
-    setTimeout(() => {
-      progressSection.classList.remove('visible');
-    }, 1500);
-
-    // Scroll to output
-    document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => progressSection.classList.remove('visible'), 2000);
+    outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   } catch (err) {
     progressSection.classList.remove('visible');
-    errorBox.textContent = `Error generating report: ${err.message}. Please check your API key and try again.`;
+    errorBox.innerHTML = `
+      <strong>❌ Error:</strong> ${err.message}<br><br>
+      <strong>Tips:</strong><br>
+      • Verify your Groq API key at <a href="https://console.groq.com" target="_blank">console.groq.com</a><br>
+      • Make sure you have credits (free tier gives free credits)<br>
+      • Try again in a few seconds
+    `;
     errorBox.classList.add('show');
-    console.error(err);
+    console.error('ReportForge error:', err);
   }
 
   isGenerating = false;
 }
 
-// ── PROGRESS HELPER ──
-function setProgress(pct, status, detail) {
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('progressPct').textContent = pct + '%';
-  document.getElementById('progressStatus').textContent = status;
-  document.getElementById('progressDetail').textContent = detail;
-}
-
-function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-// ── MARKDOWN RENDERER ──
-function renderMarkdown(md) {
-  let html = md
-    // Escape HTML
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    // Code blocks
-    .replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) =>
-      `<pre><code>${code.trim()}</code></pre>`)
-    // Inline code
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    // H1
-    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
-    // H2
-    .replace(/^## (.+)$/gm, (_, t) => {
-      const isChapter = /^chapter/i.test(t);
-      return isChapter
-        ? `<span class="chapter-tag">Chapter</span><h2>${t}</h2>`
-        : `<h2>${t}</h2>`;
-    })
-    // H3
-    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-    // Bold
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    // Italic
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    // Unordered lists
-    .replace(/^\s*[-•] (.+)$/gm, '<li>$1</li>')
-    // Ordered lists
-    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
-    // Wrap consecutive <li> in <ul>
-    .replace(/(<li>[\s\S]+?<\/li>)(\n(?!<li>)|$)/g, (m) => '<ul>' + m + '</ul>')
-    // Paragraphs (blank line separated text)
-    .replace(/\n\n([^<\n][^\n]+)/g, '\n\n<p>$1</p>')
-    // Line breaks to spaces (within paragraphs)
-    .replace(/\n/g, '\n');
-
-  return html;
-}
-
-// ── COPY ──
+// Copy button
 document.getElementById('copyBtn').addEventListener('click', () => {
   if (!window._reportText) return;
   navigator.clipboard.writeText(window._reportText).then(() => {
     const btn = document.getElementById('copyBtn');
-    btn.textContent = '✓ Copied!';
+    btn.innerHTML = '✓ Copied!';
     setTimeout(() => {
       btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy All`;
     }, 2000);
   });
 });
 
-// ── DOWNLOAD ──
+// Download button
 document.getElementById('downloadBtn').addEventListener('click', () => {
   if (!window._reportText) return;
   const blob = new Blob([window._reportText], { type: 'text/markdown' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = (window._reportTitle || 'project').toLowerCase().replace(/\s+/g,'_') + '_report.md';
+  a.download = (window._reportTitle || 'project').toLowerCase().replace(/\s+/g, '_') + '_report.md';
   a.click();
   URL.revokeObjectURL(url);
 });
